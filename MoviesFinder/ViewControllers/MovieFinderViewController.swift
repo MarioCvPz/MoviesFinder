@@ -1,10 +1,3 @@
-//
-//  ViewController.swift
-//  MoviesFinder
-//
-//  Created by Mananas on 4/12/25.
-//
-
 import UIKit
 
 class MovieFinderViewController: UIViewController {
@@ -18,14 +11,9 @@ class MovieFinderViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "Movies Finder"
-
         moviesTableView.dataSource = self
         moviesTableView.delegate = self
         searchBar.delegate = self
-
-        // Si la celda está creada en storyboard, basta con que el Reuse Identifier sea "MovieCell".
-        // Si estuviera en XIB, registra aquí el nib:
-        // moviesTableView.register(UINib(nibName: "MovieTableViewCell", bundle: nil), forCellReuseIdentifier: "MovieCell")
     }
 
     private func performSearch(text: String) {
@@ -54,41 +42,35 @@ class MovieFinderViewController: UIViewController {
         }
     }
 
-    private func showDetail(for movie: OMDbMovieSummary) {
-        // Supuesto: Storyboard principal "Main" y Storyboard ID del detalle = "DetailMovieViewController"
-        let storyboard = UIStoryboard(name: "Main", bundle: nil)
-        guard let vc = storyboard.instantiateViewController(withIdentifier: "DetailMovieViewController") as? DetailMovieViewController else {
-            return
+    // MARK: - Navegación con segue (conectado desde la celda)
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "ShowDetail",
+           let detailVC = segue.destination as? DetailMovieViewController,
+           let indexPath = moviesTableView.indexPathForSelectedRow {
+            let movie = movies[indexPath.row]
+            detailVC.imdbID = movie.imdbID
         }
-        vc.imdbID = movie.imdbID
-        navigationController?.pushViewController(vc, animated: true)
     }
 }
 
 extension MovieFinderViewController: UITableViewDataSource, UITableViewDelegate {
-    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        movies.count
-    }
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int { movies.count }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-
-        let reuseId = "MovieCell" // Asegúrate que coincide con el storyboard
+        let reuseId = "MovieCell"
         guard let cell = tableView.dequeueReusableCell(withIdentifier: reuseId, for: indexPath) as? MovieTableViewCell else {
             return UITableViewCell()
         }
-
         let movie = movies[indexPath.row]
         cell.movieTitleLabel.text = movie.title
         cell.yearMovieLabel.text = movie.year
         cell.movieImage.setImage(from: movie.poster, placeholder: nil)
-
         return cell
     }
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        // No llamamos a performSegue manual para evitar duplicados.
         tableView.deselectRow(at: indexPath, animated: true)
-        let movie = movies[indexPath.row]
-        showDetail(for: movie)
     }
 }
 
@@ -97,9 +79,4 @@ extension MovieFinderViewController: UISearchBarDelegate {
         searchBar.resignFirstResponder()
         performSearch(text: searchBar.text ?? "")
     }
-
-    // Si quisieras buscar en tiempo real, podrías descomentar y añadir debounce.
-    // func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
-    //     performSearch(text: searchText)
-    // }
 }

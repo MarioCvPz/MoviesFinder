@@ -61,6 +61,7 @@
                                             <outlet property="movieImage" destination="deA-aa-oay" id="C9E-qB-hma"/>
                                             <outlet property="movieTitleLabel" destination="csC-5c-qCS" id="Kix-Ex-CyX"/>
                                             <outlet property="yearMovieLabel" destination="dlY-sR-r9I" id="V2A-mo-RbS"/>
+                                            <segue destination="xw4-Eg-CIR" kind="show" identifier="ShowDetail" id="LIZ-TI-1M7"/>
                                         </connections>
                                     </tableViewCell>
                                 </prototypes>
@@ -97,7 +98,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ef9-JZ-3Fk">
-                                <rect key="frame" x="0.0" y="118" width="393" height="1194"/>
+                                <rect key="frame" x="0.0" y="172" width="393" height="1140"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="01j-Ah-23E">
                                         <rect key="frame" x="0.0" y="0.0" width="393" height="1080"/>
